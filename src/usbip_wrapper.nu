@@ -25,16 +25,15 @@ export def "parse usbip-port" [] {
 	parse --regex ( 'Port\s+(?P<port>\d+).*\n\s*(?P<description>.*)\(' + (USBID_REGEX) + '\)' )
 }
 
-# parse output of usbip list --local
+# parse output of usbip list -p --local
 export def "parse usbip-list-local" [] {
-    # simplified whitespace handling to support multiline description
-    parse --regex ( '\s*-\s*busid ' + (BUSID_REGEX) + '\s+\(' + (USBID_REGEX) + '\)\s+(?P<description>.*)' )
+    parse --regex ( 'busid=' + (BUSID_REGEX) + '#usbid=' + (USBID_REGEX) + '#' )
 }
 
 # List all local USB devices that can be hosted via usbip
 export def "usbip-wrapper list hostable" [] {
-	# how should I check for installed command?
-	^usbip list --local | parse usbip-list-local
+    # Uses -p (parsable) flag for reliable output
+    ^usbip list -p --local | parse usbip-list-local
 }
 
 # List all hosted USB devices from localhost
