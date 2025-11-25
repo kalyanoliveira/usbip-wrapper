@@ -27,7 +27,8 @@ export def "parse usbip-port" [] {
 
 # parse output of usbip list --local
 export def "parse usbip-list-local" [] {
-	parse --regex ( 'busid ' + (BUSID_REGEX) + '\s+\(' + (USBID_REGEX) + '\)\s*\n\s*(?P<description>.*)' )
+    # Added '\s*-\s*' to handle the leading dash in newer usbip versions
+    parse --regex ( '\s*-\s*busid ' + (BUSID_REGEX) + '\s+\(' + (USBID_REGEX) + '\)\s*\n\s*(?P<description>.*)' )
 }
 
 # List all local USB devices that can be hosted via usbip
