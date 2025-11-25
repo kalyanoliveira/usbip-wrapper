@@ -137,8 +137,7 @@ export def "usbip-wrapper host" [
         msg: 'No matching usbid(s) found!',
         label: {
             text: $"None of these matched ($to_host.usbid)",
-            start: $usbids_span.start,
-            end: $usbids_span.end
+            span: $usbids_span
         }
     }
 		exit -1
@@ -213,8 +212,7 @@ export def "usbip-wrapper unmount-remote" [
 						# check if unmountable is empty and if it is trigger text that
 						# first mounting is required!
             text: $"None of these matched ($to_unmount.usbid)",
-            start: $usbids_span.start,
-            end: $usbids_span.end
+            span: $usbids_span
         }
     }
 		exit -1
@@ -271,8 +269,7 @@ export def "usbip-wrapper mount-remote" [
 	        msg: 'No matching usbid(s) found!',
 	        label: {
 	            text: $"None of these matched ($to_mount.usbid)",
-	            start: $usbids_span.start,
-	            end: $usbids_span.end
+	            span: $usbids_span
 	        }
 	    }
 			exit -1
